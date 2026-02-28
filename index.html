@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naveen Kuppuswamy – CV</title>
+  <style>
+    /* ── Reset & base ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #222;
+      background: #f5f5f5;
+      line-height: 1.65;
+    }
+
+    /* ── Layout ────────────────────────────────────────────────── */
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ── Floating side nav ─────────────────────────────────────── */
+    .side-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 200px;
+      height: 100vh;
+      background: #1a6b3a;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      padding: 24px 0 16px;
+      overflow-y: auto;
+      z-index: 100;
+      box-shadow: 2px 0 8px rgba(0,0,0,0.18);
+    }
+
+    .side-nav .nav-brand {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0 20px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      color: #d4f0e0;
+    }
+
+    .side-nav ul {
+      list-style: none;
+      flex: 1;
+      padding: 12px 0;
+    }
+
+    .side-nav ul li a {
+      display: block;
+      padding: 9px 20px;
+      color: #c8e6d4;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: background 0.15s, color 0.15s, padding-left 0.15s;
+      border-left: 3px solid transparent;
+    }
+
+    .side-nav ul li a:hover,
+    .side-nav ul li a.active {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border-left-color: #8fe0b0;
+      padding-left: 24px;
+    }
+
+    /* ── Back-to-top link inside side nav ─────────────────────── */
+    .back-to-top-nav {
+      border-top: 1px solid rgba(255,255,255,0.2);
+      padding: 12px 20px 8px;
+    }
+
+    .back-to-top-nav a {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #c8e6d4;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: color 0.15s;
+      cursor: pointer;
+    }
+
+    .back-to-top-nav a:hover {
+      color: #fff;
+    }
+
+    .back-to-top-nav a::before {
+      content: '▲';
+      font-size: 0.7rem;
+    }
+
+    /* ── Main content ──────────────────────────────────────────── */
+    .main {
+      margin-left: 200px;
+      flex: 1;
+      padding: 0 40px 60px;
+      max-width: 960px;
+    }
+
+    /* ── Page top anchor (invisible) ──────────────────────────── */
+    #top {
+      display: block;
+      height: 0;
+      visibility: hidden;
+    }
+
+    /* ── Header / hero ─────────────────────────────────────────── */
+    .cv-header {
+      background: #1a6b3a;
+      color: #fff;
+      padding: 40px 40px 30px;
+      margin: 0 -40px 36px;
+    }
+
+    .cv-header h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .cv-header .title {
+      font-size: 0.95rem;
+      color: #c8e6d4;
+      margin-top: 2px;
+    }
+
+    .cv-header .contact {
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: #d4f0e0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .cv-header .contact a { color: #8fe0b0; text-decoration: none; }
+    .cv-header .contact a:hover { text-decoration: underline; }
+
+    .cv-header .interests {
+      margin-top: 10px;
+      font-style: italic;
+      font-size: 0.85rem;
+      color: #b2dcc3;
+    }
+
+    /* ── Sections ───────────────────────────────────────────────── */
+    section {
+      margin-bottom: 38px;
+      scroll-margin-top: 24px;
+    }
+
+    section h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #1a6b3a;
+      border-bottom: 2px solid #1a6b3a;
+      padding-bottom: 5px;
+      margin-bottom: 18px;
+    }
+
+    section h3 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #444;
+      margin: 16px 0 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── CV entry ───────────────────────────────────────────────── */
+    .cv-entry {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 0 14px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+    }
+
+    .cv-entry .year {
+      color: #888;
+      font-size: 0.8rem;
+      padding-top: 2px;
+      white-space: nowrap;
+    }
+
+    .cv-entry .details strong {
+      display: block;
+      color: #111;
+      font-size: 0.9rem;
+    }
+
+    .cv-entry .details .institution {
+      color: #555;
+      font-size: 0.83rem;
+    }
+
+    .cv-entry .details .description {
+      margin-top: 3px;
+      color: #444;
+      font-size: 0.83rem;
+    }
+
+    /* ── List items ─────────────────────────────────────────────── */
+    .cv-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .cv-list li {
+      padding: 4px 0 4px 16px;
+      position: relative;
+      font-size: 0.87rem;
+      color: #333;
+    }
+
+    .cv-list li::before {
+      content: '–';
+      position: absolute;
+      left: 0;
+      color: #1a6b3a;
+    }
+
+    /* ── Skills table ───────────────────────────────────────────── */
+    .skills-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+
+    .skills-table td {
+      padding: 5px 10px 5px 0;
+      vertical-align: top;
+      border-bottom: 1px solid #eee;
+    }
+
+    .skills-table td:first-child {
+      font-weight: 600;
+      color: #1a6b3a;
+      white-space: nowrap;
+      width: 100px;
+    }
+
+    /* ── Responsive ─────────────────────────────────────────────── */
+    @media (max-width: 700px) {
+      .side-nav { width: 160px; }
+      .main { margin-left: 160px; padding: 0 16px 48px; }
+      .cv-header { padding: 28px 16px 20px; margin: 0 -16px 24px; }
+    }
+
+    @media (max-width: 480px) {
+      .side-nav {
+        width: 100%;
+        height: auto;
+        position: relative;
+        flex-direction: row;
+        flex-wrap: wrap;
+        padding: 8px;
+      }
+      .main { margin-left: 0; }
+      .side-nav ul { display: flex; flex-wrap: wrap; padding: 0; }
+      .side-nav ul li a { padding: 6px 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Page-top anchor (MUST be the first element inside body) ── -->
+<span id="top" aria-hidden="true"></span>
+
+<div class="layout">
+
+  <!-- ═══ Floating side navigation ═══════════════════════════════ -->
+  <nav class="side-nav" aria-label="Page sections">
+    <div class="nav-brand">Naveen<br>Kuppuswamy</div>
+    <ul>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#academic">Academic Activities</a></li>
+      <li><a href="#professional">Professional</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#outreach">Outreach</a></li>
+      <li><a href="#skills">Technical Skills</a></li>
+      <li><a href="#personal">Personal</a></li>
+      <li><a href="#references">References</a></li>
+    </ul>
+
+    <!-- Back to top -->
+    <div class="back-to-top-nav">
+      <a href="#top" id="back-to-top-link">Back to top</a>
+    </div>
+  </nav>
+
+  <!-- ═══ Main content ══════════════════════════════════════════ -->
+  <main class="main">
+
+    <!-- Header -->
+    <header class="cv-header">
+      <h1>Naveen Kuppuswamy</h1>
+      <div class="title">Consulting Robotics Researcher, Toyota Research Institute</div>
+      <div class="contact">
+        <span>Mobile: +41 76 407 3803</span>
+        <a href="mailto:naveen.kuppuswamy@tri.global">naveen.kuppuswamy@tri.global</a>
+        <a href="https://naveenoid.wordpress.com" target="_blank" rel="noopener">naveenoid.wordpress.com</a>
+        <a href="https://github.com/naveenoid" target="_blank" rel="noopener">github.com/naveenoid</a>
+      </div>
+      <div class="interests">Research Interests: state estimation, robot and human dynamics, robot locomotion, bio-inspired control</div>
+    </header>
+
+    <!-- ── Education ─────────────────────────────────────────── -->
+    <section id="education">
+      <h2>Education</h2>
+
+      <div class="cv-entry">
+        <span class="year">2009–2014</span>
+        <div class="details">
+          <strong>PhD in Artificial Intelligence</strong>
+          <span class="institution">Dept. of Informatics, University of Zürich, Switzerland</span>
+          <p class="description">
+            <em>Thesis:</em> Exploiting reduced dimensionality in the design and control of embodied systems<br>
+            <strong>Marie Curie Fellow</strong> · Supervisor: Prof. Dr. Rolf Pfeifer
+          </p>
+        </div>
+      </div>
+
+      <div class="cv-entry">
+        <span class="year">2005–2007</span>
+        <div class="details">
+          <strong>MS in Electrical Engineering and Computer Science</strong>
+          <span class="institution">KAIST, Daejeon, South Korea</span>
+          <p class="description">
+            <em>Thesis:</em> Nonlinear inverse dynamic control of an omnidirectional mobile robot using slip rolling modes<br>
+            <strong>Korean Research Foundation (KRF) Scholar</strong> · Supervisor: Prof. Dr. Jong-Hwan Kim
+          </p>
+        </div>
+      </div>
+
+      <div class="cv-entry">
+        <span class="year">2001–2005</span>
+        <div class="details">
+          <strong>BE in Instrumentation and Control Engineering</strong>
+          <span class="institution">SRM Engineering College, Anna University, Chennai, India</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Experience ─────────────────────────────────────────── -->
+    <section id="experience">
+      <h2>Experience</h2>
+
+      <h3>Academia</h3>
+
+      <div class="cv-entry">
+        <span class="year">2016–now</span>
+        <div class="details">
+          <strong>Consultant Robotics Researcher</strong>
+          <span class="institution">Simulation and Control, Toyota Research Institute, USA</span>
+          <p class="description">Development of the Drake sim/control software and state estimation for robot manipulation.</p>
+        </div>
+      </div>
+
+      <div class="cv-entry">
+        <span class="year">2016–now</span>
+        <div class="details">
+          <strong>Visiting Researcher</strong>
+          <span class="institution">Robotics and Perception Group (RPG), UZH, Zürich, Switzerland</span>
+          <p class="description">Quadcopter nonlinear control and trajectory optimization.</p>
+        </div>
+      </div>
+
+      <div class="cv-entry">
+        <span class="year">2014–2016</span>
+        <div class="details">
+          <strong>Postdoctoral Fellow</strong>
+          <span class="institution">Dynamic Interaction Control Lab, iCub Facility, IIT, Genova, Italy</span>
+          <p class="description">Whole-body state estimation for humanoid robots and humans (EU Projects <em>KOROIBOT</em> and <em>CoDyCo</em>).</p>
+        </div>
+      </div>
+
+      <div class="cv-entry">
+        <span class="year">2009–2014</span>
+        <div class="details">
+          <strong>Doctoral Student</strong>
+          <span class="institution">Artificial Intelligence (AI) Lab, UZH, Zürich, Switzerland</span>
+          <p class="description">Reduced dimensional control and soft continuum robots (EU Projects <em>AMARSi</em>, <em>ROBOTDoC</em> and <em>OCTOPUS</em>).</p>
+        </div>
+      </div>
+
+      <div class="cv-entry">
+        <span class="year">2012</span>
+        <div class="details">
+          <strong>Visiting Researcher</strong>
+          <span class="institution">Center for Robotics and Neural Systems (CRNS), Plymouth University, Plymouth, UK</span>
+        </div>
+      </div>
+
+      <div class="cv-entry">
+        <span class="year">2005–2007</span>
+        <div class="details">
+          <strong>Research Assistant</strong>
+          <span class="institution">Robot Intelligence Technology (RIT) Lab, KAIST, Daejeon, South Korea</span>
+          <p class="description">Omnidirectional mobile robot (design and control); cognitive control architectures with episodic memory.</p>
+        </div>
+      </div>
+
+      <h3>Industry</h3>
+
+      <div class="cv-entry">
+        <span class="year">2007–2008</span>
+        <div class="details">
+          <strong>Engineer R&amp;D</strong>
+          <span class="institution">Yujin Robot Co. Ltd., Seoul, South Korea</span>
+          <p class="description">Service robot middleware and computer vision for human robot interaction (iRobiQ edutainment robot).</p>
+        </div>
+      </div>
+
+      <h3>Non-Profit</h3>
+
+      <div class="cv-entry">
+        <span class="year">2013–now</span>
+        <div class="details">
+          <strong>Engagement Manager</strong>
+          <span class="institution">Dwengo pzw, Ghent, Belgium</span>
+          <p class="description">Non-profit taking robotics and micro-controller programming to under-privileged children. Coordinated and executed the project in Chennai, India. Non-profit was a <strong>Google RiSE 2014</strong> grant award winner.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Academic Activities ────────────────────────────────── -->
+    <section id="academic">
+      <h2>Academic Activities</h2>
+
+      <h3>Teaching Assistance and Student Supervision</h3>
+      <ul class="cv-list">
+        <li>Supervised 2 bachelor's and 4 master's theses, and 7 semester projects.</li>
+        <li>Introduction to AI (Fall 2010, Fall 2011), Formal Methods in Computer Science II (Fall 2009, Fall 2012), Bio-Inspired Robotics (Spring 2009). Multiple invited guest lectures on an <em>Introduction to Reservoir Computing</em>.</li>
+      </ul>
+
+      <h3>Summer Schools / Technical Training</h3>
+      <ul class="cv-list">
+        <li>Veni Vidi Vici (iCub robot summer school), Sestri Levante, Italy (August 2011, July 2014).</li>
+        <li>Summer School on Impedance Control, Fraueninsel Chiemsee, Germany (July 2011).</li>
+        <li>Multiple training activities in the RobotDoc network (September 2009 – August 2013).</li>
+      </ul>
+
+      <h3>Grant Awards / Fellowships</h3>
+      <ul class="cv-list">
+        <li>NCCR Robotics Postdoc Exchange Fellowship (2016)</li>
+        <li>Google RISE Award, for Dwengo Activities (2014)</li>
+        <li>Marie Curie Fellowship (2011–2014)</li>
+        <li>Korean Research Foundation Scholarship (2005–2007)</li>
+      </ul>
+
+      <h3>Article Reviews</h3>
+      <ul class="cv-list">
+        <li><strong>Journals:</strong> IEEE Transactions on Robotics, IEEE Transactions on Industrial Electronics, and Frontiers in Bioengineering (<strong>Review Editor</strong>).</li>
+        <li><strong>Conferences:</strong> IEEE RSJ International Conference on Intelligent Robots and Systems (IROS), and IEEE RAS International Conference on Humanoid Robots.</li>
+      </ul>
+
+      <h3>Invited Talks and Seminars</h3>
+      <ul class="cv-list">
+        <li>Massachusetts Institute of Technology (MIT), CSAIL, Cambridge, MA, USA (May 2016)</li>
+        <li>Indian Institute of Science (IISc), Centre for Nano Science and Engg., Bangalore, India (May 2015)</li>
+        <li>Max Planck Institute for Intelligent Systems, Autonomous Motion Dept., Tübingen, Germany (January 2015)</li>
+        <li>Technical University of Darmstadt, Locomotion Laboratory, Darmstadt, Germany (January 2015)</li>
+        <li>University of Hamburg, Dept. of Computer Science, Hamburg, Germany (January 2015)</li>
+        <li>Bielefeld University, CITEC, Bielefeld, Germany (January 2015)</li>
+        <li>EPFL, Biorobotics Lab, Lausanne, Switzerland (November 2014)</li>
+        <li>Osaka University, Hosoda Laboratory, Osaka, Japan (May 2014)</li>
+        <li>Zurich University of the Arts (ZHdK), Dept. of Interaction Design, Zürich, Switzerland (January 2014)</li>
+        <li>Plymouth University, Center for Robotics and Neural Systems, Plymouth, UK (May 2013)</li>
+      </ul>
+    </section>
+
+    <!-- ── Professional Activities ───────────────────────────── -->
+    <section id="professional">
+      <h2>Professional Activities &amp; Achievements</h2>
+
+      <ul class="cv-list">
+        <li><strong>Chairman</strong> at the <em>Science Cafè</em> at the <em>Robots on Tour</em> event, Cafè Sphères, Zürich, 8th March 2013.</li>
+        <li><strong>Coordinator</strong> of the brown bag lecture series conducted at the AI Lab and at ETH Zurich from 2009 until 2014.</li>
+        <li><strong>Publicity Chair</strong> at the <em>Postgraduate Conference on Robotics and Development of Cognition (ROBOTDoC-PhD)</em>, satellite event of ICANN 2012, University of Lausanne, Switzerland, 10–12 September 2012.</li>
+      </ul>
+
+      <h3>Professional Memberships</h3>
+      <ul class="cv-list">
+        <li>Institute of Electrical and Electronics Engineers (IEEE), Robotics and Automation Society (RAS)</li>
+        <li>Alumni Association of the University of Zürich</li>
+        <li>Marie Curie Fellows Association</li>
+      </ul>
+
+      <h3>Awards</h3>
+      <ul class="cv-list">
+        <li><strong>Best Paper Award</strong>, 2nd International Electronic Conference on Sensors and Applications, December 2015 (Latella et al., 2015).</li>
+        <li><strong>Best Documentation Award</strong>, 13th International Micro-robot Maze Contest, Nagoya, Japan, October 2004.</li>
+      </ul>
+
+      <h3>Open Source Contributions</h3>
+      <ul class="cv-list">
+        <li>Contributed to several open source projects such as Drake, yarp, iCub, iDynTree, wholeBodyInterface, etc.
+          (<a href="https://github.com/naveenoid" target="_blank" rel="noopener">complete list on GitHub</a>).
+        </li>
+      </ul>
+    </section>
+
+    <!-- ── Publications ───────────────────────────────────────── -->
+    <section id="publications">
+      <h2>Publications</h2>
+      <p style="font-size:0.85rem;color:#666;margin-bottom:12px;">
+        Full list available at
+        <a href="https://scholar.google.ch/citations?user=Ec3-TsUAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+        and <a href="https://github.com/naveenoid" target="_blank" rel="noopener">GitHub</a>.
+      </p>
+
+      <h3>Journals &amp; Book Chapters (selected)</h3>
+      <ul class="cv-list">
+        <li>Latella et al. (2016) – <em>Whole-Body Human Inverse Dynamics with Distributed Micro-Accelerometers…</em></li>
+        <li>Kuppuswamy et al. (2014) – <em>Muscle synergies in neuroscience and robotics…</em></li>
+        <li>Kim et al. (2008) – <em>Nonlinear inverse dynamic control of an omnidirectional mobile robot…</em></li>
+      </ul>
+
+      <h3>Conferences (selected)</h3>
+      <ul class="cv-list">
+        <li>Romano et al. (2016) – IEEE-RAS Int. Conf. on Humanoid Robots</li>
+        <li>Guedelha et al. (2016) – IEEE-RAS Int. Conf. on Humanoid Robots</li>
+        <li>Eljaik et al. (2015) – IEEE Int. Conf. on Robotics and Automation (ICRA)</li>
+        <li>Kuppuswamy et al. (2014) – IEEE Int. Conf. on Robotics and Automation (ICRA)</li>
+        <li>Kuppuswamy et al. (2013) – IEEE/RSJ Int. Conf. on Intelligent Robots and Systems (IROS)</li>
+        <li>Kuppuswamy et al. (2012) – IEEE/RSJ Int. Conf. on Intelligent Robots and Systems (IROS)</li>
+        <li>Nakajima et al. (2011), Kim et al. (2007), Stonier et al. (2007), Yoo et al. (2006), and others.</li>
+      </ul>
+
+      <h3>Workshops &amp; Posters (selected)</h3>
+      <ul class="cv-list">
+        <li>Kuppuswamy et al. (2015), Latella et al. (2015), Eljaik et al. (2015), Traversaro et al. (2015), and others.</li>
+      </ul>
+    </section>
+
+    <!-- ── Outreach ────────────────────────────────────────────── -->
+    <section id="outreach">
+      <h2>Outreach &amp; Public Media</h2>
+      <ul class="cv-list">
+        <li>Multiple interviews in South Indian regional newspapers regarding <em>Dwengo</em> project activities.</li>
+        <li>Rai TV – interview by the Italian language TV channel on robotics research at IIT (February 2015).</li>
+        <li>Cronaca Livorno – interview on AI Lab and the Octopus Project / FET EMBODYi Summer School (September 2010).</li>
+        <li>Wired Magazine, <em>Seoul of a New Machine</em> – article on ubiquitous robot research at KAIST (December 2006).</li>
+        <li>Sun TV Network – interview on the microrobot project and the International Microrobot Maze Contest (December 2004).</li>
+      </ul>
+    </section>
+
+    <!-- ── Technical Skills ───────────────────────────────────── -->
+    <section id="skills">
+      <h2>Technical Skills</h2>
+      <table class="skills-table">
+        <tr><td>Languages</td><td>C++, C, MATLAB Script, Python, LaTeX, Java, HTML</td></tr>
+        <tr><td>Embedded</td><td>Atmel AVR Series, Arduino, Raspberry Pi</td></tr>
+        <tr><td>OS</td><td>Linux (multiple distros / system administration), Windows XP</td></tr>
+        <tr><td>Software</td><td>Solidworks, Inkscape, Gimp, GNU Octave, MATLAB, Eclipse, KiCad</td></tr>
+        <tr><td>Frameworks</td><td>Yarp, Gazebo, Vicon, xsens MVN (motion capture)</td></tr>
+        <tr><td>FOSS</td><td>Active contributor to Drake, yarp, iCub, iDynTree, wholeBodyInterface, and others.</td></tr>
+      </table>
+    </section>
+
+    <!-- ── Personal ───────────────────────────────────────────── -->
+    <section id="personal">
+      <h2>Personal</h2>
+      <table class="skills-table">
+        <tr><td>Birthplace</td><td>Chennai, India</td></tr>
+        <tr><td>Birth date</td><td>19th October, 1983</td></tr>
+        <tr><td>Languages</td><td>Tamil (mother tongue), English (fluent), Hindi (expert), German (intermediate), Italian (beginner), Korean (intermediate)</td></tr>
+        <tr><td>Hobbies</td><td>Cooking, Volleyball, Comic and Graphic Art, Music (Guitar/Vocals), Hobby Electronics</td></tr>
+      </table>
+    </section>
+
+    <!-- ── References ─────────────────────────────────────────── -->
+    <section id="references">
+      <h2>References</h2>
+
+      <div class="cv-entry">
+        <span class="year">1</span>
+        <div class="details">
+          <strong>Russ Tedrake</strong>
+          <span class="institution">Director, Simulation and Control, Toyota Research Institute (TRI);
+            Professor of EECS, Aero/Astro, MechE, MIT, Cambridge, MA 02139, USA</span>
+          <p class="description"><a href="mailto:russ.tedrake@tri.global">russ.tedrake@tri.global</a></p>
+        </div>
+      </div>
+
+      <div class="cv-entry">
+        <span class="year">2</span>
+        <div class="details">
+          <strong>Giorgio Metta</strong>
+          <span class="institution">Director, iCub Facility, Istituto Italiano di Tecnologia (IIT), Genova, Italy</span>
+          <p class="description"><a href="mailto:giorgio.metta@iit.it">giorgio.metta@iit.it</a></p>
+        </div>
+      </div>
+
+      <div class="cv-entry">
+        <span class="year">3</span>
+        <div class="details">
+          <strong>Rolf Pfeifer</strong>
+          <span class="institution">Retd. Professor of Computer Science, Institute for Informatics, University of Zürich, Switzerland</span>
+          <p class="description"><a href="mailto:pfeifer@ifi.uzh.ch">pfeifer@ifi.uzh.ch</a></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  // ── Active nav link on scroll ─────────────────────────────────
+  const sections = document.querySelectorAll('main section[id]');
+  const navLinks = document.querySelectorAll('.side-nav ul li a');
+
+  function setActiveLink() {
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 60;
+      if (window.scrollY >= sectionTop) {
+        current = section.getAttribute('id');
+      }
+    });
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === '#' + current) {
+        link.classList.add('active');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', setActiveLink, { passive: true });
+  setActiveLink();
+
+  // ── Back-to-top logic ─────────────────────────────────────────
+  // Using both the native anchor approach and a JS fallback.
+  // The #top span at the very top of <body> is the scroll target.
+  // We also wire a JS click handler for environments where the
+  // native anchor scroll doesn't fire (e.g. hash already '#top').
+  const backToTopLink = document.getElementById('back-to-top-link');
+
+  backToTopLink.addEventListener('click', function (e) {
+    e.preventDefault();          // prevent hash-jump without animation
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // Update the URL hash without triggering an instant jump
+    history.replaceState(null, '', '#top');
+  });
+</script>
+
+</body>
+</html>
